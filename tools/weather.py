@@ -357,6 +357,12 @@ def main():
                 day0=day0.isoformat(), hours=HOURS, days=DAYS, sym=SYM,
                 src='بيانات الطقس: MET Norway (المعهد النرويجي للأرصاد) — CC BY 4.0' + (' · الغبار: CAMS (كوبرنيكوس) عبر Open-Meteo' if any(dust) else ''))
     alerts = keep_times(alerts, start)
+    # the phone watches a district together with its sub-districts (where you are, or a followed district):
+    # the same warning for «قضاء الكحلاء» and «مركز قضاء الكحلاء» is one warning — the district's
+    have = {(x['a'], x['k'], x['t'][:10]) for x in alerts}
+    n0 = len(alerts)
+    alerts = [x for x in alerts if not (up.get(x['a']) not in (None, x['a']) and (up[x['a']], x['k'], x['t'][:10]) in have)]
+    print('alerts: %d sub-district warnings left to their district' % (n0 - len(alerts)))
     import os
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(meta, areas=A, grid=G), open(OUT + '/weather.json', 'w'), separators=(',', ':'))
