@@ -205,6 +205,36 @@ def rank(s):
     return (5 if 'thunder' in n else 4 if 'heavy' in n else 3 if ('rain' in n or 'snow' in n or 'sleet' in n) else 2 if n in ('fog', 'cloudy') else 1 if n == 'partlycloudy' else 0)
 
 
+def keep_times(alerts, start):
+    """The phone tells about an alert once per (area, kind, time). A dust storm (or fog, rain...) that is still
+    going two hours later would come out of the next run with a later first hour, and the phone would tell
+    about it again. So: when the previous run already had the same kind for the same area, and this one
+    starts no later than 6 hours after it (the same event, still going or a little moved), keep its time."""
+    import os
+    repo = os.environ.get('GITHUB_REPOSITORY')
+    if not repo: return alerts
+    try:
+        url = 'https://raw.githubusercontent.com/%s/weather/alerts.json?t=%d' % (repo, time.time())
+        with urllib.request.urlopen(url, timeout=30) as r:
+            prev = json.loads(r.read().decode('utf-8')).get('alerts') or []
+    except Exception as e:
+        print('previous alerts: not read', str(e)[:120], file=sys.stderr); return alerts
+    def at(t):
+        try: return dt.datetime.strptime(t, '%Y-%m-%dT%H:00Z').replace(tzinfo=dt.timezone.utc)
+        except Exception: return None
+    old = {(p.get('a'), p.get('k')): p['t'] for p in prev if len(p.get('t', '')) > 10}
+    st = start if start.tzinfo else start.replace(tzinfo=dt.timezone.utc)
+    n = 0
+    for x in alerts:
+        o = old.get((x['a'], x['k']))
+        if not o or len(x['t']) <= 10 or o == x['t']: continue
+        to, tn = at(o), at(x['t'])
+        if to and tn and to <= tn <= to + dt.timedelta(hours=6) and to >= st - dt.timedelta(hours=12):
+            x['t'] = o; n += 1
+    print('alerts: %d kept their earlier time (the same event, still going)' % n)
+    return alerts
+
+
 def alerts_for(aid, h, d, start, day0):
     """warnings worth a notification, from the 48 hours and the 7 days"""
     out = []
@@ -326,6 +356,7 @@ def main():
     meta = dict(v=1, made=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), start=start.strftime('%Y-%m-%dT%H:00Z'),
                 day0=day0.isoformat(), hours=HOURS, days=DAYS, sym=SYM,
                 src='بيانات الطقس: MET Norway (المعهد النرويجي للأرصاد) — CC BY 4.0' + (' · الغبار: CAMS (كوبرنيكوس) عبر Open-Meteo' if any(dust) else ''))
+    alerts = keep_times(alerts, start)
     import os
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(meta, areas=A, grid=G), open(OUT + '/weather.json', 'w'), separators=(',', ':'))
