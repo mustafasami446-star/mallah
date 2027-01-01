@@ -1,145 +1,145 @@
 {
- "zip_bytes": 241446433,
- "tiles_bytes": 236037281,
+ "zip_bytes": 246314726,
+ "tiles_bytes": 240878361,
  "maxzoom": 14,
- "build": "20261029",
+ "build": "20261231",
  "entries": 65,
  "font_files": 54,
  "sprites": 8,
- "places": 138486,
+ "places": 139363,
  "provinces": [
   {
    "id": "qadisiyah",
    "name_en": "Al-Qadisiyah",
-   "size": 8046900,
+   "size": 8121832,
    "tiles": 3422,
-   "places": 2488
+   "places": 2503
   },
   {
    "id": "anbar",
    "name_en": "Anbar",
-   "size": 16918056,
-   "tiles": 45271,
-   "places": 4397
+   "size": 18264396,
+   "tiles": 45265,
+   "places": 4400
   },
   {
    "id": "babil",
    "name_en": "Babylon",
-   "size": 9471299,
-   "tiles": 2208,
-   "places": 4422
+   "size": 9630173,
+   "tiles": 2230,
+   "places": 4461
   },
   {
    "id": "baghdad",
    "name_en": "Baghdad",
-   "size": 13951819,
-   "tiles": 2330,
-   "places": 25114
+   "size": 14336112,
+   "tiles": 2324,
+   "places": 25202
   },
   {
    "id": "basra",
    "name_en": "Basra",
-   "size": 11993662,
+   "size": 12185129,
    "tiles": 6967,
-   "places": 9890
+   "places": 9976
   },
   {
    "id": "dhiqar",
    "name_en": "Dhi Qar",
-   "size": 9575728,
+   "size": 9671302,
    "tiles": 5128,
-   "places": 4265
+   "places": 4310
   },
   {
    "id": "diyala",
    "name_en": "Diyala",
-   "size": 16162960,
+   "size": 16288851,
    "tiles": 7173,
-   "places": 7118
+   "places": 7149
   },
   {
    "id": "duhok",
    "name_en": "Duhok",
-   "size": 15551195,
+   "size": 15638907,
    "tiles": 2978,
-   "places": 5641
+   "places": 5728
   },
   {
    "id": "erbil",
    "name_en": "Erbil",
-   "size": 22051831,
+   "size": 22251631,
    "tiles": 5319,
-   "places": 15186
+   "places": 15263
   },
   {
    "id": "halabja",
    "name_en": "Halabja",
-   "size": 7045034,
+   "size": 7063026,
    "tiles": 626,
-   "places": 682
+   "places": 684
   },
   {
    "id": "karbala",
    "name_en": "Karbala",
-   "size": 8928039,
-   "tiles": 1918,
-   "places": 9493
+   "size": 9509350,
+   "tiles": 1913,
+   "places": 9397
   },
   {
    "id": "kirkuk",
    "name_en": "Kirkuk",
-   "size": 12652646,
+   "size": 12735780,
    "tiles": 4225,
-   "places": 6186
+   "places": 6199
   },
   {
    "id": "maysan",
    "name_en": "Maysan",
-   "size": 8559641,
+   "size": 8606009,
    "tiles": 6059,
-   "places": 2592
+   "places": 2700
   },
   {
    "id": "muthanna",
    "name_en": "Muthanna",
-   "size": 9314028,
+   "size": 9873120,
    "tiles": 17008,
-   "places": 2761
+   "places": 2779
   },
   {
    "id": "najaf",
    "name_en": "Najaf",
-   "size": 8939402,
+   "size": 9454137,
    "tiles": 9867,
-   "places": 10086
+   "places": 10115
   },
   {
    "id": "nineveh",
    "name_en": "Nineveh",
-   "size": 23437875,
-   "tiles": 15628,
-   "places": 12518
+   "size": 23612028,
+   "tiles": 15629,
+   "places": 12558
   },
   {
    "id": "salahaddin",
    "name_en": "Saladin",
-   "size": 13433460,
+   "size": 14092034,
    "tiles": 9830,
-   "places": 5743
+   "places": 5745
   },
   {
    "id": "sulaymaniyah",
    "name_en": "Sulaymaniyah",
-   "size": 21931363,
+   "size": 22090608,
    "tiles": 6881,
-   "places": 12459
+   "places": 12788
   },
   {
    "id": "wasit",
    "name_en": "Wasit",
-   "size": 9068241,
+   "size": 9141407,
    "tiles": 6579,
-   "places": 2460
+   "places": 2458
   }
  ]
 }
